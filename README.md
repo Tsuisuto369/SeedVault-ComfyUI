@@ -34,6 +34,8 @@ All screenshots use generated placeholder images and fake models.
 - [Python 3.10 or newer](https://www.python.org/downloads/) (tick "Add Python to PATH")
 - ComfyUI (SeedVault reads the folders it uses; it does not run it)
 
+**Made and tested on Windows 10 / 11.** Linux and macOS aren't supported for now: the browser version (`run.py`) might start, but some features (Recycle Bin, drag and drop) are Windows-only and it's untested. If you try it there, feedback is welcome.
+
 ## Install
 
 1. Download or clone this repository.
