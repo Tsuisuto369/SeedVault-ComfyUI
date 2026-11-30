@@ -3,7 +3,7 @@
 Lancement : SeedVault.bat
 Version navigateur de secours : SeedVault_Website.bat (run.py).
 
-Dépannage : venv\\Scripts\\python.exe run_fenetre.pyw --debug
+Dépannage : venv\\Scripts\\python.exe run_window.pyw --debug
 (affiche la console et les outils de développement de la fenêtre).
 """
 import json
@@ -70,6 +70,15 @@ def remember_install():
         if os.path.isfile(ICON_PATH) and (not os.path.isfile(ico) or os.path.getsize(ico) != os.path.getsize(ICON_PATH)):
             import shutil
             shutil.copyfile(ICON_PATH, ico)
+        # v1.4.8 : run_fenetre.pyw s'appelle maintenant run_window.pyw. Un lanceur créé avant
+        # cherche encore l'ancien nom : on le corrige ici, et le raccourci épinglé remarche.
+        vbs = os.path.join(home, "lanceur.vbs")
+        if os.path.isfile(vbs):
+            with open(vbs, encoding="ascii", errors="replace", newline="") as f:
+                old = f.read()
+            if "run_fenetre.pyw" in old:
+                with open(vbs, "w", encoding="ascii", errors="replace", newline="") as f:
+                    f.write(old.replace("run_fenetre.pyw", "run_window.pyw"))
     except OSError as e:
         print(f"chemin du raccourci non enregistré : {e}")
 

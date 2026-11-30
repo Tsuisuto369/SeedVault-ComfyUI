@@ -1,5 +1,10 @@
 # Nouveautés de SeedVault
 
+## v1.4.8 (1er déc. 2026)
+- **Fichiers en anglais** : `run_fenetre.pyw` devient `run_window.pyw`, `creer_raccourci.ps1` devient `create_shortcut.ps1` et `requirements-fenetre.txt` devient `requirements-window.txt`. Si tu mets à jour en copiant par-dessus, tu peux supprimer les trois anciens fichiers.
+- **Messages des lanceurs** (`Setup.bat`, `SeedVault.bat`, `SeedVault_Website.bat`, `Shortcut.bat`) en anglais et en français.
+- **Raccourci du Bureau** : s'il affiche « Dossier SeedVault introuvable », lance une fois `SeedVault.bat` : il se répare tout seul.
+
 ## v1.4.7 (30 nov. 2026)
 - **Langue au premier lancement** : SeedVault s'ouvre en français sur un Windows en français, en anglais sinon. Une installation existante garde sa langue, et le bouton FR / EN marche comme avant.
 

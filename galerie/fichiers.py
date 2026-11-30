@@ -26,7 +26,7 @@ TEST_TRASH = os.environ.get("SEEDVAULT_TEST_TRASH")
 TEST_COPY = bool(os.environ.get("SEEDVAULT_TEST_COPY"))
 TEST_LOCKED = os.environ.get("SEEDVAULT_TEST_LOCKED")
 
-# Renseignés par run_fenetre.pyw : la fenêtre pywebview et son titre.
+# Renseignés par run_window.pyw : la fenêtre pywebview et son titre.
 WINDOW = None
 WINDOW_TITLE = "SeedVault"
 

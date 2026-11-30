@@ -2,8 +2,8 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 if not exist venv\Scripts\pythonw.exe (
-  echo  Lance d'abord Setup.bat
+  echo  Run Setup.bat first. / Lance d'abord Setup.bat.
   pause
   exit /b 1
 )
-start "" venv\Scripts\pythonw.exe run_fenetre.pyw
+start "" venv\Scripts\pythonw.exe run_window.pyw

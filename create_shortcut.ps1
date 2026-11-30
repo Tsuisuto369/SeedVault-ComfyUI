@@ -2,7 +2,7 @@
 # Lance par Shortcut.bat. Fichier en ASCII volontairement (PowerShell 5).
 #
 # Le raccourci recoit l'identifiant Windows "SeedVault.App", le meme que la
-# fenetre (run_fenetre.pyw) : la barre des taches regroupe alors la fenetre
+# fenetre (run_window.pyw) : la barre des taches regroupe alors la fenetre
 # ouverte avec le raccourci epingle, sous une seule icone.
 $ErrorActionPreference = 'Stop'
 $AppId = 'SeedVault.App'
@@ -10,7 +10,7 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $desktop = [Environment]::GetFolderPath('Desktop')
 $target = Join-Path $root 'venv\Scripts\pythonw.exe'
 if (-not (Test-Path $target)) {
-    Write-Host ' Lance d''abord Setup.bat'
+    Write-Host ' Run Setup.bat first. / Lance d''abord Setup.bat.'
     exit 1
 }
 # Lanceur fixe (v1.0) : le raccourci ne vise plus le dossier de SeedVault mais un
@@ -39,18 +39,19 @@ If fso.FileExists(cfg) Then
 End If
 If Not EstSeedVault(root) Then root = Chercher(root)
 If root = "" Then
-  MsgBox "Dossier SeedVault introuvable." & vbCrLf & vbCrLf & _
-    "Lance une fois SeedVault.bat depuis le dossier de SeedVault :" & vbCrLf & _
-    "le raccourci le retrouvera ensuite tout seul.", 48, "SeedVault"
+  MsgBox "SeedVault folder not found." & vbCrLf & _
+    "Run SeedVault.bat once from the SeedVault folder: the shortcut will then find it on its own." & vbCrLf & vbCrLf & _
+    "Dossier SeedVault introuvable." & vbCrLf & _
+    "Lance une fois SeedVault.bat depuis le dossier de SeedVault : le raccourci le retrouvera ensuite tout seul.", 48, "SeedVault"
   WScript.Quit 1
 End If
 sh.CurrentDirectory = root
-sh.Run """" & root & "\venv\Scripts\pythonw.exe"" """ & root & "\run_fenetre.pyw""", 1, False
+sh.Run """" & root & "\venv\Scripts\pythonw.exe"" """ & root & "\run_window.pyw""", 1, False
 
 Function EstSeedVault(p)
   EstSeedVault = False
   If p = "" Then Exit Function
-  EstSeedVault = fso.FileExists(p & "\run_fenetre.pyw") And fso.FileExists(p & "\galerie\__init__.py") _
+  EstSeedVault = fso.FileExists(p & "\run_window.pyw") And fso.FileExists(p & "\galerie\__init__.py") _
     And fso.FileExists(p & "\venv\Scripts\pythonw.exe")
 End Function
 
@@ -147,9 +148,9 @@ public static class SeedVaultLnk {
 }
 "@
     [SeedVaultLnk]::SetAppId($lnkPath, $AppId)
-    Write-Host ' Raccourci SeedVault cree sur le Bureau (avec son identifiant).'
+    Write-Host ' SeedVault shortcut created on the Desktop. / Raccourci SeedVault cree sur le Bureau.'
 } catch {
-    Write-Host ' Raccourci cree, mais l''identifiant n''a pas pu etre ecrit :'
+    Write-Host ' Shortcut created, but its Windows ID could not be set: / Raccourci cree, mais l''identifiant n''a pas pu etre ecrit :'
     Write-Host (' ' + $_.Exception.Message)
-    Write-Host ' La fenetre risque d''apparaitre a part dans la barre des taches.'
+    Write-Host ' The window may show up separately in the taskbar. / La fenetre risque d''apparaitre a part dans la barre des taches.'
 }

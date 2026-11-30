@@ -3,7 +3,7 @@
 const CHUNK = 120;            // miniatures ajoutées à chaque fois qu'on descend
 // v1.1.1 : version des fichiers de la page. Doit être égale à __version__
 // (galerie/__init__.py) : sinon, une ancienne version tourne encore en arrière-plan.
-const APP_VERSION = "1.4.7";
+const APP_VERSION = "1.4.8";
 const MODEL_TABS = ["loras", "checkpoints", "embeddings"];
 const CAT_LABEL = { loras: "LoRAs", checkpoints: "checkpoints", embeddings: "embeddings" };
 const RESERVE_CATS = ["loras", "checkpoints"];          // v1.1 : pas d'embeddings dans la Réserve

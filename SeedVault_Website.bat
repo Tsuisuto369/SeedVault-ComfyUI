@@ -3,7 +3,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 title SeedVault
 if not exist venv\Scripts\python.exe (
-  echo  Lance d'abord Setup.bat
+  echo  Run Setup.bat first. / Lance d'abord Setup.bat.
   pause
   exit /b 1
 )

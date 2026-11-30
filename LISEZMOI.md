@@ -224,7 +224,7 @@ Ensuite, tu peux supprimer ces fichiers de tes dossiers `models` : SeedVault gar
 | `data/interface.json` | Oui : thème, langue et dernière version vue (Nouveautés). |
 | `data/webview/`, `data/fenetre.log` | Oui. |
 
-Pour le dépannage : `venv\Scripts\python.exe run_fenetre.pyw --debug`
+Pour le dépannage : `venv\Scripts\python.exe run_window.pyw --debug`
 
 Si SeedVault annonce qu'**une ancienne version tourne encore en arrière-plan** : ferme la console de `SeedVault_Website.bat`, ou termine les processus `pythonw.exe` / `python.exe` de SeedVault dans le Gestionnaire des tâches (Ctrl+Maj+Échap), puis relance.
 

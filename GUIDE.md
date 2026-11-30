@@ -225,7 +225,7 @@ You can then delete those files from your `models` folders: SeedVault keeps the 
 | `data/interface.json` | Yes: theme, language and last version seen (What's new). |
 | `data/webview/`, `data/fenetre.log` | Yes. |
 
-Troubleshooting: `venv\Scripts\python.exe run_fenetre.pyw --debug`
+Troubleshooting: `venv\Scripts\python.exe run_window.pyw --debug`
 
 If SeedVault says **an older version is still running in the background**: close the SeedVault_Website.bat console, or end SeedVault's `pythonw.exe` / `python.exe` processes in Task Manager (Ctrl+Shift+Esc), then start it again.
 

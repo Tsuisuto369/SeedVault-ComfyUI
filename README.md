@@ -58,7 +58,7 @@ Without a key, most things work. Some downloads and some content need one: creat
 
 - Metadata is read from PNG files (ComfyUI `prompt`, A1111 / Forge `parameters`). JPG and WebP are shown, but their metadata is not read.
 - Updates: unzip over the existing folder (your `venv`, `data` and `config.json` are kept).
-- Troubleshooting: `venv\Scripts\python.exe run_fenetre.pyw --debug`.
+- Troubleshooting: `venv\Scripts\python.exe run_window.pyw --debug`.
 
 ## Credits
 
