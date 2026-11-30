@@ -1,0 +1,39 @@
+# --- Privé : ne jamais publier ---
+config.json
+config.json.tmp
+data/
+venv/
+.venv/
+.claude/
+CLAUDE.md
+NOTES_PROJET*.md
+
+docs/idees-lora-manager/
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.log
+
+# --- Images, modèles, archives, fichiers temporaires ---
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.webm
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+*.zip
+*.part
+*.tmp
+*.corrompu-*
+
+# Exceptions voulues : le logo de l'app et les captures du README
+!galerie/static/logo-256.png
+!docs/*.png
+!docs/demo.gif

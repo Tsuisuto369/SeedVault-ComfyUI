@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeedVault</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <!-- Rail de navigation -->
+  <nav class="rail" id="rail" aria-label="Sections">
+    <div class="brand-row"><img class="brand" src="/static/logo.svg" alt=""><span class="brand-name">SeedVault</span>
+      <button type="button" id="rail-toggle" class="rail-toggle" title="Réduire la barre latérale"><span class="ico" data-icon="left"></span></button></div>
+    <button type="button" data-tab="home" class="on" title="Accueil"><span class="ico" data-icon="home"></span><span class="lbl">Accueil</span></button>
+      <button type="button" data-tab="images" title="Output : les images de ComfyUI"><span class="ico" data-icon="images"></span><span class="lbl">Output</span><span class="cnt" id="c-images"></span></button>
+      <button type="button" data-tab="collection" title="Collection : les images gardées"><span class="ico" data-icon="keep"></span><span class="lbl">Collection</span><span class="cnt" id="c-collection"></span></button>
+      <button type="button" data-tab="loras" title="LoRAs"><span class="ico" data-icon="loras"></span><span class="lbl">LoRAs</span><span class="cnt" id="c-loras"></span></button>
+      <button type="button" data-tab="checkpoints" title="Checkpoints"><span class="ico" data-icon="checkpoints"></span><span class="lbl">Checkpoints</span><span class="cnt" id="c-checkpoints"></span></button>
+      <!-- v1.4.4 : affiché seulement s'il y a au moins un embedding (app.js, loadModels) -->
+      <button type="button" data-tab="embeddings" id="rail-embeddings" title="Embeddings" hidden><span class="ico" data-icon="embeddings"></span><span class="lbl">Embeddings</span><span class="cnt" id="c-embeddings"></span></button>
+    <div class="rail-h">Outils</div>
+    <button type="button" id="dl-open" class="dl-rail" title="Télécharger un modèle depuis une URL Civitai"><span class="ico" data-icon="download"></span><span class="lbl">Télécharger</span><span class="cnt" id="dl-cnt"></span></button>
+    <button type="button" id="dups-open" title="Doublons : trouver les modèles présents deux fois"><span class="ico" data-icon="copy"></span><span class="lbl">Doublons</span></button>
+    <button type="button" id="clean" class="clean" title="Nettoyer : supprimer de data les miniatures, fiches et favoris de fichiers qui n'existent plus"><span class="ico" data-icon="broom"></span><span class="lbl">Nettoyer</span></button>
+    <button type="button" id="rescan" class="rescan" title="Relire les images et les modèles"><span class="ico" data-icon="refresh"></span><span class="lbl">Actualiser</span></button>
+    <div class="rail-fill"></div>
+    <div class="upd-row">
+      <button type="button" id="m-upd-only" class="upd-rail" title="Afficher les modèles qui ont une mise à jour"><span class="ico" data-icon="up"></span><span class="lbl" id="upd-label">Mises à jour</span><span class="cnt" id="upd-cnt"></span></button>
+      <button type="button" id="upd-check" class="upd-check" title="Vérifier sur Civitai s'il existe des versions plus récentes"><span class="ico" data-icon="refresh"></span></button>
+    </div>
+    <button type="button" id="news-open" class="news-rail" title="Nouveautés des dernières versions"><span class="ico" data-icon="sparkle"></span><span class="lbl">Nouveautés</span></button>
+    <button type="button" id="keys-open" title="Raccourcis clavier (?)"><span class="ico" data-icon="keyboard"></span><span class="lbl">Raccourcis</span></button>
+    <button type="button" id="nsfw-btn" class="nsfw-rail" role="switch" aria-checked="true" title="NSFW affiché : cliquer pour tout flouter"><span class="ico" data-icon="eye"></span><span class="lbl">NSFW</span><span class="sw" aria-hidden="true"></span></button>
+    <div class="rail-foot">
+      <button type="button" id="settings-open" class="settings-rail" title="Réglages"><span class="ico" data-icon="gear"></span><span class="lbl">Réglages</span></button>
+      <button type="button" id="theme-open" class="icon-btn" title="Thème"><span class="ico" data-icon="palette"></span></button>
+      <button type="button" id="lang-btn" class="icon-btn lang" title="Langue : passer en anglais">FR</button>
+    </div>
+  </nav>
+
+  <div class="content">
+    <!-- Filtres : images -->
+    <div class="tools" id="tools-images">
+      <label class="search"><span class="ico" data-icon="search"></span>
+        <input id="search" type="search" autocomplete="off" placeholder="Chercher…" aria-label="Chercher une image, un modèle, une LoRA…"><span class="kbd">Ctrl K</span></label>
+      <!-- Pastilles de filtres. Les listes cachées gardent le choix du modèle, de la LoRA et du dossier. -->
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-chip="all">Tout</button>
+        <button type="button" class="chip" data-chip="fav" id="fav-only" title="Afficher seulement les favoris">Favoris</button>
+        <button type="button" class="chip" data-chip="kept" id="kept-only" hidden title="Afficher seulement les images gardées dans la Collection">Gardées</button>
+        <button type="button" class="chip on" id="sim-chip" title="Retirer ce filtre" hidden></button>
+        <button type="button" class="chip" data-chip="model" data-sel="f-model" data-label="Modèle">Modèle</button>
+        <button type="button" class="chip" data-chip="lora" data-sel="f-lora" data-label="LoRA">LoRA</button>
+        <button type="button" class="chip" data-chip="folder" data-sel="folder" data-label="Dossier">Dossier</button>
+      </div>
+      <select id="folder" hidden></select>
+      <select id="f-model" hidden></select>
+      <select id="f-lora" hidden></select>
+      <div class="size-ctl"><label for="row-size">Taille</label><input id="row-size" type="range" min="90" max="320" step="10"></div>
+      <div class="vseg" id="img-view" role="group" aria-label="Affichage">
+        <button type="button" data-gview="rows">Rangées</button>
+        <button type="button" data-gview="columns">Colonnes</button>
+      </div>
+      <span id="count" class="count" hidden></span>
+      <button type="button" class="toggle open-dir icon-only" data-target="images" title="Voir dossier : ouvrir le dossier dans l'explorateur Windows"><span class="ico" data-icon="folder"></span></button>
+    </div>
+
+    <!-- Filtres : modèles -->
+    <div class="tools" id="tools-models" hidden>
+      <label class="search"><span class="ico" data-icon="search"></span>
+        <input id="m-search" type="search" autocomplete="off" placeholder="Chercher…" aria-label="Nom ou trigger word"></label>
+      <!-- Pastilles : Tout, un bouton par sous-dossier, Favoris, Mises à jour, puis Base et Tri -->
+      <div class="chips" id="m-chips">
+        <button type="button" class="chip" data-mchip="all">Tout</button>
+        <span id="m-folder-chips" class="chips"></span>
+        <button type="button" class="chip" data-mchip="fav" id="m-fav-only" title="Afficher seulement les favoris">Favoris</button>
+        <button type="button" class="chip" data-mchip="filters" id="m-filters">Filtres</button>
+        <span id="m-active" class="chips"></span>
+        <button type="button" class="chip" data-sel="m-sort" data-label="Tri" data-keep="1">Tri</button>
+      </div>
+      <select id="m-folder" hidden></select>
+      <select id="m-base" hidden></select>
+      <select id="m-sort" hidden>
+        <option value="name">Nom</option>
+        <option value="uses">Nombre d'images</option>
+        <option value="date">Date d'ajout</option>
+        <option value="size">Taille</option>
+      </select>
+      <span id="m-count" class="count" hidden></span>
+      <div class="vseg" role="group" aria-label="Affichage">
+        <button type="button" data-view="cards" class="on">Cartes</button>
+        <button type="button" data-view="list">Liste</button>
+      </div>
+      <button type="button" class="toggle open-dir icon-only" data-target="models" title="Voir dossier : ouvrir le dossier dans l'explorateur Windows"><span class="ico" data-icon="folder"></span></button>
+      <button type="button" id="fetch-all" class="fetch-btn" title="Chercher sur Civitai les infos des modèles qui n'en ont pas"><span class="ico" data-icon="cloud"></span><span id="fetch-label">Fetch</span></button>
+    </div>
+
+    <main>
+      <div id="message" class="message" hidden></div>
+      <section id="view-home" class="home" hidden></section>
+      <section id="view-images">
+        <div id="grid" class="grid"></div>
+        <div id="sentinel"></div>
+      </section>
+      <section id="view-models" hidden>
+        <div id="m-grid" class="mgrid"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Fiche d'un modèle -->
+<div id="mviewer" class="overlay mview" hidden>
+  <div class="m-main">
+    <div class="m-top">
+      <button id="m-close" class="iv-btn" type="button" title="Retour (Échap)"><span class="ico" data-icon="left"></span></button>
+      <div class="seg" id="m-seg">
+        <button type="button" data-seg="examples" class="on">Exemples Civitai <span id="seg-ex"></span></button>
+        <button type="button" data-seg="mine">Mes images <span id="seg-mine"></span></button>
+      </div>
+    </div>
+    <div id="m-body" class="m-body"></div>
+  </div>
+  <aside class="panel">
+    <div class="panel-head">
+      <div class="m-thumb" id="m-thumb"></div>
+      <div class="ph-text">
+        <div id="m-name" class="title"></div>
+        <div id="m-sub" class="sub"></div>
+      </div>
+      <a id="m-civitai" class="icon-btn" target="_blank" rel="noopener" title="Ouvrir la page Civitai" hidden><span class="ico" data-icon="open"></span></a>
+      <button id="m-reveal" class="icon-btn" type="button" title="Voir dans le dossier"><span class="ico" data-icon="reveal"></span></button>
+      <button id="m-refresh" class="icon-btn" type="button" title="Rafraîchir les infos depuis Civitai"><span class="ico" data-icon="refresh"></span></button>
+      <button id="m-fav" class="icon-btn star" type="button" title="Ajouter aux favoris"><span class="ico" data-icon="star"></span></button>
+      <button id="m-del" class="icon-btn danger" type="button" title="Supprimer ce modèle (Corbeille Windows)"><span class="ico" data-icon="trash"></span></button>
+    </div>
+    <div id="m-info" class="panel-body"></div>
+  </aside>
+</div>
+
+<!-- Vue d'une image (v0.9.1, immersive) -->
+<div id="viewer" class="overlay iv" hidden>
+  <div class="iv-tint" id="iv-tint" aria-hidden="true"></div>
+  <header class="iv-top">
+    <button id="close" class="iv-btn" type="button" title="Retour à la grille (Échap)"><span class="ico" data-icon="left"></span></button>
+    <div class="iv-title"><div id="v-name" class="title"></div><div id="v-sub" class="sub"></div></div>
+    <div class="iv-fill"></div>
+    <div class="iv-zoom" role="group" aria-label="Zoom">
+      <button id="z-out" type="button" title="Dézoomer (−)">−</button>
+      <button id="z-val" type="button" title="Revenir à l'image entière (0)">100 %</button>
+      <button id="z-in" type="button" title="Zoomer (+), ou molette de la souris">+</button>
+    </div>
+    <button id="v-compare" class="iv-btn wide" type="button" title="Comparer avec une autre image (C)"><span class="ico" data-icon="compare"></span><span>Comparer</span></button>
+    <button id="v-cover" class="iv-btn wide" type="button" title="Utiliser cette image comme aperçu du modèle" hidden><span class="ico" data-icon="images"></span><span>Aperçu du modèle</span></button>
+    <button id="v-reveal" class="iv-btn" type="button" title="Voir dans le dossier"><span class="ico" data-icon="reveal"></span></button>
+    <button id="v-keep" class="iv-btn keep" type="button" title="Garder : copier dans la Collection"><span class="ico" data-icon="keep"></span></button>
+    <button id="v-fav" class="iv-btn star" type="button" title="Ajouter aux favoris (F)"><span class="ico" data-icon="star"></span></button>
+    <button id="v-del" class="iv-btn danger" type="button" title="Supprimer (Suppr) : envoyer à la Corbeille Windows"><span class="ico" data-icon="trash"></span></button>
+  </header>
+  <div class="iv-body">
+    <div class="iv-stage" id="stage">
+      <button class="iv-nav prev" id="prev" type="button" title="Image précédente (←)"><span class="ico" data-icon="left"></span></button>
+      <img id="full" alt="">
+      <button class="iv-nav next" id="next" type="button" title="Image suivante (→)"><span class="ico" data-icon="right"></span></button>
+    </div>
+    <aside class="iv-panel" id="v-panel" aria-label="Informations">
+      <div class="iv-ph"><span>Infos de génération</span>
+        <button id="v-fold" class="iv-fold" type="button" title="Replier le panneau (I)"><span class="ico" data-icon="right"></span></button></div>
+      <div id="v-info" class="iv-pbody"></div>
+    </aside>
+    <button id="v-unfold" class="iv-unfold" type="button" title="Afficher les infos de génération (I)" hidden><span class="ico" data-icon="left"></span><span>Infos</span></button>
+  </div>
+  <div class="film-wrap">
+    <button class="film-arrow" id="film-l" type="button" title="Faire défiler"><span class="ico" data-icon="left"></span></button>
+    <div class="film" id="film"></div>
+    <button class="film-arrow" id="film-r" type="button" title="Faire défiler"><span class="ico" data-icon="right"></span></button>
+  </div>
+</div>
+
+<!-- Réglages -->
+<div id="settings" class="overlay settings" hidden>
+  <div class="set-wrap">
+    <div class="set-head">
+      <h2>Réglages</h2>
+      <div class="seg" id="set-tabs">
+        <button type="button" data-stab="general" class="on">Général</button>
+        <button type="button" data-stab="library">Bibliothèque</button>
+      </div>
+      <button id="set-close" class="icon-btn" type="button" title="Fermer (Échap)"><span class="ico" data-icon="close"></span></button>
+    </div>
+    <div id="set-body" class="set-body"></div>
+    <div class="set-foot">
+      <span id="set-status" class="hint"></span>
+      <button type="button" id="set-cancel" class="btn ghost">Annuler</button>
+      <button type="button" id="set-save" class="btn">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Téléchargement depuis une URL Civitai -->
+<div id="dlpanel" class="overlay settings" hidden>
+  <div class="set-wrap">
+    <div class="set-head">
+      <h2>Télécharger depuis Civitai</h2>
+      <button id="dl-close" class="icon-btn" type="button" title="Fermer (Échap) : les téléchargements continuent"><span class="ico" data-icon="close"></span></button>
+    </div>
+    <div class="set-body">
+      <p class="hint">Colle une ou plusieurs adresses de modèles Civitai, une par ligne. Exemple : <code>https://civitai.red/models/12345?modelVersionId=67890</code></p>
+      <textarea id="dl-urls" rows="4" autocomplete="off" spellcheck="false" placeholder="https://civitai.red/models/…"></textarea>
+      <div class="dl-actions"><button type="button" id="dl-analyse" class="btn ghost">Analyser</button><span id="dl-msg" class="hint"></span></div>
+      <div id="dl-found" class="dl-list"></div>
+      <div id="dl-start-row" class="dl-actions" hidden><button type="button" id="dl-start" class="btn"><span class="ico" data-icon="download"></span>Télécharger</button></div>
+      <h3 class="dl-h" id="dl-queue-h" hidden>Téléchargements <button type="button" id="dl-clear" class="act">Effacer les terminés</button></h3>
+      <div id="dl-queue" class="dl-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Doublons -->
+<div id="dupspanel" class="overlay settings" hidden>
+  <div class="set-wrap">
+    <div class="set-head">
+      <h2>Doublons</h2>
+      <button type="button" id="dups-run" class="btn ghost small">Analyser</button>
+      <button id="dups-close" class="icon-btn" type="button" title="Fermer (Échap)"><span class="ico" data-icon="close"></span></button>
+    </div>
+    <div class="set-body">
+      <p class="hint">SV cherche les fichiers identiques (même empreinte) et les modèles présents deux fois sous la même version Civitai, dans les LoRAs, les checkpoints et les embeddings. Seuls les fichiers de même taille sont comparés : c'est rapide, sauf pour de gros checkpoints jamais passés par le Fetch.</p>
+      <div id="dups-status" class="hint"></div>
+      <div id="dups-list" class="dl-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Barre de la sélection multiple -->
+<div id="selbar" class="selbar" hidden>
+  <span id="sel-count" class="sel-count"></span>
+  <span id="sel-actions" class="sel-actions"></span>
+  <button type="button" id="sel-clear" class="icon-btn" title="Tout désélectionner (Échap)"><span class="ico" data-icon="close"></span></button>
+</div>
+
+<!-- Fenêtre de confirmation -->
+<div id="dialog" class="dialog-back" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+    <div class="dlg-head"><h2 id="dlg-title"></h2>
+      <button type="button" id="dlg-x" class="icon-btn" title="Fermer (Échap)"><span class="ico" data-icon="close"></span></button></div>
+    <div id="dlg-body" class="dlg-body"></div>
+    <div class="dlg-actions">
+      <button type="button" id="dlg-cancel" class="btn ghost">Annuler</button>
+      <button type="button" id="dlg-ok" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Menu du clic droit, menu des thèmes -->
+<div id="ctx" class="ctx" role="menu" hidden></div>
+<div id="chip-menu" class="ctx chip-menu" role="menu" hidden></div>
+<div id="theme-pop" class="pop" hidden><div class="pop-title">Thème</div><div id="theme-list" class="themes"></div></div>
+
+<!-- Recherche partout (Ctrl+K) -->
+<div id="palette" class="dialog-back pal-back" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Chercher partout">
+    <label class="pal-in"><span class="ico" data-icon="search"></span>
+      <input id="pal-q" type="search" placeholder="Chercher une image, un modèle, un réglage…" autocomplete="off" aria-label="Chercher partout">
+      <span class="kbd">Échap</span></label>
+    <div id="pal-list" class="pal-list" role="listbox"></div>
+    <div class="pal-foot"><span><span class="kbd">↑</span> <span class="kbd">↓</span> choisir</span><span><span class="kbd">Entrée</span> ouvrir</span></div>
+  </div>
+</div>
+
+<!-- v1.1 : Ranger / Ressortir en cours -->
+<div id="movebar" class="movebar" role="status" hidden>
+  <div class="mv-top"><span class="ico" data-icon="archive"></span><strong id="mv-label"></strong><span id="mv-name" class="mv-name"></span><span id="mv-pct" class="mv-pct"></span></div>
+  <div class="bar"><i id="mv-bar"></i></div>
+  <div class="mv-bottom"><span id="mv-size"></span><span id="mv-more"></span><button type="button" id="mv-cancel" class="btn ghost small">Annuler</button></div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/static/i18n.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "output_dir": "C:\\Users\\TON_NOM\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output",
+  "models": {
+    "loras": [],
+    "checkpoints": [],
+    "embeddings": []
+  },
+  "port": 8766,
+  "thumb_size": 384,
+  "civitai_api_key": "",
+  "collection_dir": "",
+  "examples_dir": "",
+  "reserve_dir": "",
+  "auto_fetch": true,
+  "civitai_host": "civitai.com"
+}
