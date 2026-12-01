@@ -1,5 +1,9 @@
 # What's new in SeedVault
 
+## v1.4.9 (1 Dec 2026)
+- **Python 3.10**: `Setup.bat` installs again with Python 3.10 (it asked for a Pillow version that needs Python 3.11 or newer). With a newer Python, nothing changes.
+- **Linux and macOS**: the window version and the browser version have been tested (automated test); the README explains how to run them. Delete (Recycle Bin) and drag and drop stay Windows-only.
+
 ## v1.4.8 (1 Dec 2026)
 - **English file names**: `run_fenetre.pyw` becomes `run_window.pyw`, `creer_raccourci.ps1` becomes `create_shortcut.ps1` and `requirements-fenetre.txt` becomes `requirements-window.txt`. If you update by copying over, you can delete the three old files.
 - **Launcher messages** (`Setup.bat`, `SeedVault.bat`, `SeedVault_Website.bat`, `Shortcut.bat`) in English and French.

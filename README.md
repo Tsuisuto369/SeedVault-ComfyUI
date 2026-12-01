@@ -34,7 +34,7 @@ All screenshots use generated placeholder images and fake models.
 - [Python 3.10 or newer](https://www.python.org/downloads/) (tick "Add Python to PATH")
 - ComfyUI (SeedVault reads the folders it uses; it does not run it)
 
-**Made and tested on Windows 10 / 11.** Linux and macOS aren't supported for now: the browser version (`run.py`) might start, but some features (Recycle Bin, drag and drop) are Windows-only and it's untested. If you try it there, feedback is welcome.
+**Made and tested on Windows 10 / 11.** On Linux and macOS, an automated test (Ubuntu with Python 3.10 to 3.13, macOS with Python 3.12) checks the window version (`run_window.pyw`) and the browser version (`run.py`): gallery, generation info, thumbnails, Collection, LoRA library and settings work. Delete (Recycle Bin) and drag and drop to ComfyUI are Windows-only, and there are no launchers yet: install with `pip install -r requirements.txt -r requirements-window.txt` (on Linux: `pip install -r requirements.txt "pywebview[qt]"`), then run `python3 run_window.pyw`. Feedback is welcome.
 
 ## Install
 
