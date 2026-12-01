@@ -3,7 +3,7 @@
 *English: see [GUIDE.md](GUIDE.md).*
 
 Galerie privée et locale des images générées par ComfyUI, avec une bibliothèque des modèles (LoRAs, checkpoints, embeddings) et Civitai en option.
-SeedVault tourne **uniquement sur ton PC**. Il lit tes dossiers `output` et `models` sans les modifier, et n'y écrit que sur ton action : **Garder** (copie vers la Collection), **Supprimer** (toujours vers la Corbeille Windows, après confirmation), **Télécharger**, mise à jour d'un modèle et **Réserve**. Rien n'est envoyé ailleurs, sauf à Civitai quand tu le demandes. Pas de télémétrie, pas de compte.
+SeedVault tourne **uniquement sur ton PC**. Il lit tes dossiers `output` et `models` sans les modifier, et n'y écrit que sur ton action : **Garder** (copie vers la Collection), **Supprimer** (toujours vers la Corbeille Windows, après confirmation), **Télécharger**, mise à jour d'un modèle et **Réserve**. Rien n'est envoyé ailleurs, sauf à Civitai, pour les infos et les images d'exemple de tes modèles (aussi automatiquement quand tu ajoutes un nouveau modèle ; à couper avec `"auto_fetch": false` dans `config.json`). Pas de télémétrie, pas de compte.
 Le serveur n'écoute que sur ce PC (127.0.0.1), et il n'obéit qu'à sa propre page : un autre site ouvert dans le navigateur ne peut rien lui demander.
 
 ## Prérequis
